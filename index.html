@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pure Pocket</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Pure Pocket —— 装在口袋里的 Pure。移动端应用集。">
+
+<style>
+  /* ===== 深色 · Claude 风：纯黑底、胶囊、大圆角 ===== */
+  :root{
+    --bg:#0b0b0d;
+    --bg-2:#141416;
+    --card:#1a1a1d;
+    --line:rgba(255,255,255,.08);
+    --ink:#f2f2f3;
+    --ink-2:rgba(242,242,243,.62);
+    --ink-3:rgba(242,242,243,.38);
+    --pill:#232327;
+    --pill-ink:#ececee;
+    --radius-lg:28px;
+    --radius:20px;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --max:960px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
+                "PingFang SC", "Microsoft YaHei UI", sans-serif;
+    background:var(--bg); color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+    min-height:100vh;
+  }
+
+  /* ===== 顶栏：胶囊按钮 ===== */
+  .top{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 18px;
+    background:rgba(11,11,13,.78);
+    backdrop-filter:saturate(150%) blur(18px);
+    -webkit-backdrop-filter:saturate(150%) blur(18px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex; align-items:center; gap:10px}
+  .brand .dot{
+    width:30px; height:30px; border-radius:50%;
+    background:var(--pill); color:var(--pill-ink);
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:700;
+  }
+  .brand .nm{font-size:14.5px; font-weight:600; letter-spacing:-.01em}
+  .pill-btn{
+    padding:8px 16px; border-radius:999px; border:none;
+    background:var(--pill); color:var(--pill-ink);
+    font-size:12.5px; cursor:pointer; text-decoration:none;
+    transition:background .2s var(--ease);
+  }
+  .pill-btn:hover{background:#2c2c31}
+
+  /* ===== 首屏 ===== */
+  .hero{
+    max-width:var(--max); margin:0 auto; padding:72px 20px 56px;
+    text-align:center; position:relative;
+  }
+  .hero .k{font-size:13px; color:var(--ink-3); margin-bottom:14px; letter-spacing:.02em}
+  .hero h1{
+    font-size:clamp(34px,7vw,64px); font-weight:700;
+    letter-spacing:-.03em; line-height:1.05; margin-bottom:16px;
+  }
+  .hero p{font-size:clamp(15px,2vw,19px); color:var(--ink-2); max-width:520px; margin:0 auto 28px}
+  .hero-cta{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+  .btn-main{
+    padding:12px 24px; border-radius:999px; background:var(--pill-ink); color:#0b0b0d;
+    font-size:14.5px; font-weight:600; text-decoration:none;
+    transition:transform .18s var(--ease), filter .18s;
+  }
+  .btn-main:hover{filter:brightness(1.08)}
+  .btn-main:active{transform:scale(.97)}
+  .btn-sub{
+    padding:12px 24px; border-radius:999px; background:var(--pill); color:var(--pill-ink);
+    font-size:14.5px; text-decoration:none; border:1px solid var(--line);
+  }
+  .btn-sub:hover{background:#2c2c31}
+
+  /* ===== 应用卡片 ===== */
+  .section{max-width:var(--max); margin:0 auto; padding:40px 20px}
+  .sec-head{text-align:center; margin-bottom:28px}
+  .sec-head h2{font-size:clamp(22px,3vw,32px); font-weight:700; letter-spacing:-.02em}
+  .sec-head p{font-size:14px; color:var(--ink-2); margin-top:6px}
+
+  .app-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px}
+  .app-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 18px 16px; display:flex; gap:14px; align-items:flex-start;
+    text-decoration:none; color:var(--ink);
+    transition:transform .25s var(--ease), border-color .25s;
+  }
+  .app-card:hover{transform:translateY(-3px); border-color:rgba(255,255,255,.18)}
+  .app-card .ico{
+    width:46px; height:46px; border-radius:14px; flex:0 0 auto;
+    background:var(--pill); color:var(--pill-ink);
+    display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:700;
+  }
+  .app-card .t{font-size:15px; font-weight:600; margin-bottom:3px}
+  .app-card .d{font-size:12.5px; color:var(--ink-2); line-height:1.5}
+  .app-card .tag{
+    display:inline-block; margin-top:8px; font-size:11px; padding:2px 9px;
+    border-radius:999px; background:var(--pill); color:var(--ink-2);
+  }
+
+  /* ===== 页脚 ===== */
+  footer{
+    max-width:var(--max); margin:32px auto 0; padding:28px 20px 40px;
+    border-top:1px solid var(--line);
+    text-align:center; font-size:12px; color:var(--ink-3); line-height:2;
+  }
+  footer a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--line)}
+  footer a:hover{color:var(--ink)}
+
+  /* ===== 滚动入场（可反复播放） ===== */
+  .reveal{opacity:0; transform:translateY(20px); transition:opacity .6s var(--ease), transform .6s var(--ease)}
+  .reveal.in{opacity:1; transform:none}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="dot">P</span>
+    <span class="nm">Pure Pocket</span>
+  </div>
+  <a class="pill-btn" href="#apps">看看应用</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="k">POCKET · 移动端</div>
+    <h1>装在口袋里的 Pure。</h1>
+    <p>手机、平板上的 Pure —— 为触屏和移动场景重新打磨。</p>
+    <div class="hero-cta">
+      <a class="btn-main" href="#apps">浏览应用</a>
+      <a class="btn-sub" href="https://pureapps.us.ci/">Pure 桌面版 →</a>
+    </div>
+  </section>
+
+  <section class="section" id="apps">
+    <div class="sec-head reveal">
+      <h2>应用</h2>
+      <p>为移动端做的 Pure。</p>
+    </div>
+    <div class="app-grid">
+      <a class="app-card reveal" href="https://pureapps.us.ci/">
+        <div class="ico">⛏</div>
+        <div>
+          <div class="t">PureMinecraft</div>
+          <div class="d">安卓与 iOS 版，跑 MC Java 版。</div>
+          <span class="tag">安卓 · iOS</span>
+        </div>
+      </a>
+      <a class="app-card reveal" href="https://pureapps.us.ci/">
+        <div class="ico">🕐</div>
+        <div>
+          <div class="t">PureClock</div>
+          <div class="d">iOS 时钟，四模式、液态玻璃。</div>
+          <span class="tag">iOS</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head reveal">
+      <h2>关于</h2>
+      <p>Pure Pocket 是 Pure 的移动端子品牌。<br>桌面版的 Pure 在 <a href="https://pureapps.us.ci/" style="color:var(--ink-2)">pureapps.us.ci</a>。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Scary Sky · Pure Pocket<br>
+  <a href="https://pureapps.us.ci/">Pure 桌面端</a> · <a href="https://scarysky.us.ci/">Scary Sky</a>
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('in');
+    else e.target.classList.remove('in');
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

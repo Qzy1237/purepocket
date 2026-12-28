@@ -124,7 +124,30 @@
   /* ===== 滚动入场（可反复播放） ===== */
   .reveal{opacity:0; transform:translateY(20px); transition:opacity .6s var(--ease), transform .6s var(--ease)}
   .reveal.in{opacity:1; transform:none}
-</style>
+
+    /* ===== 数字条 ===== */
+    .stats{max-width:var(--max); margin:0 auto; padding:0 20px 40px;
+      display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+    .stat{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+      padding:22px 14px; text-align:center}
+    .stat .num{font-size:36px; font-weight:700; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+    .stat .k{font-size:12.5px; color:var(--ink-2); margin-top:4px}
+
+    /* ===== 三步 / 卡片列表 ===== */
+    .rows{max-width:var(--max); margin:0 auto; padding:0 20px 48px; display:flex; flex-direction:column; gap:12px}
+    .row{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+      padding:18px 20px; display:flex; gap:14px; align-items:flex-start}
+    .row .n{flex:0 0 auto; font-size:12px; color:var(--ink-3); font-variant-numeric:tabular-nums;
+      padding-top:2px; width:24px}
+    .row .t{font-size:15px; font-weight:600; margin-bottom:3px}
+    .row .d{font-size:13px; color:var(--ink-2); line-height:1.6}
+
+    /* ===== FAQ ===== */
+    .faq{max-width:var(--max); margin:0 auto; padding:0 20px 48px}
+    .faq-item{border-bottom:1px solid var(--line); padding:16px 2px}
+    .faq-item:last-child{border-bottom:none}
+    .faq-item h3{font-size:15px; font-weight:600; margin-bottom:5px}
+    .faq-item p{font-size:13px; color:var(--ink-2); line-height:1.7}</style>
 </head>
 <body>
 
@@ -144,6 +167,36 @@
     <div class="hero-cta">
       <a class="btn-main" href="#apps">浏览应用</a>
       <a class="btn-sub" href="https://pureapps.us.ci/">Pure 桌面版 →</a>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat reveal"><div class="num">2</div><div class="k">个应用</div></div>
+    <div class="stat reveal d1"><div class="num">0</div><div class="k">广告</div></div>
+    <div class="stat reveal d2"><div class="num">100%</div><div class="k">本地运行</div></div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="sec-head reveal">
+      <h2>为什么有 Pure Pocket</h2>
+      <p>手机不是小一号的电脑。</p>
+    </div>
+    <div class="rows">
+      <div class="row reveal">
+        <div class="n">01</div>
+        <div><div class="t">为触屏和移动场景</div>
+        <div class="d">不是把桌面版缩小，而是从头按手机、平板的用法来设计。</div></div>
+      </div>
+      <div class="row reveal d1">
+        <div class="n">02</div>
+        <div><div class="t">和 Pure 同一个气质</div>
+        <div class="d">安静、简洁、纯本地；同一套设计语言，换到口袋大小。</div></div>
+      </div>
+      <div class="row reveal d2">
+        <div class="n">03</div>
+        <div><div class="t">装在口袋里</div>
+        <div class="d">通勤路上、沙发上、床上 —— 拿起就能用。</div></div>
+      </div>
     </div>
   </section>
 
@@ -168,6 +221,53 @@
           <div class="d">iOS 时钟，四模式、液态玻璃。</div>
           <span class="tag">iOS</span>
         </div>
+      </div>
+      <div class="app-card reveal d1">
+        <div class="ico">🔗</div>
+        <div>
+          <div class="t">PureLink</div>
+          <div class="d">iOS 端，和 Windows 服务端配合。</div>
+          <span class="tag">iOS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="privacy">
+    <div class="sec-head reveal">
+      <h2>隐私承诺</h2>
+      <p>手机上的数据，只留在你的手机上。</p>
+    </div>
+    <div class="rows">
+      <div class="row reveal"><div class="n">✓</div><div><div class="t">不收集</div>
+        <div class="d">不收集你的使用数据、文件内容。</div></div></div>
+      <div class="row reveal d1"><div class="n">✓</div><div><div class="t">不追踪</div>
+        <div class="d">没有统计脚本，没有第三方 SDK。</div></div></div>
+      <div class="row reveal d2"><div class="n">✓</div><div><div class="t">不主动联网</div>
+        <div class="d">除了你主动触发的下载，其余时间都在本地运行。</div></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="sec-head reveal">
+      <h2>常见问题</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item reveal">
+        <h3>Pure Pocket 和 Pure 是什么关系？</h3>
+        <p>Pure Pocket 是 Pure 的移动端子品牌 —— 同一个工作室、同一套气质，专做手机和平板。</p>
+      </div>
+      <div class="faq-item reveal d1">
+        <h3>只做移动端吗？</h3>
+        <p>对。桌面版的 Pure 在 pureapps.us.ci。</p>
+      </div>
+      <div class="faq-item reveal d2">
+        <h3>收费吗？</h3>
+        <p>不收费。没有订阅，没有内购，没有广告。</p>
+      </div>
+      <div class="faq-item reveal d3">
+        <h3>怎么反馈问题？</h3>
+        <p>发邮件到 <a href="mailto:scarysky@126.com" style="color:var(--ink-2)">scarysky@126.com</a>。</p>
       </div>
     </div>
   </section>
